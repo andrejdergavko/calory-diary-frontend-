@@ -1,23 +1,12 @@
-import { StyleSheet, Text, View } from 'react-native';
+'use client';
 
-export default function Index() {
+import { Box } from '@/components/ui/box';
+import { TotalCaloriesStats } from '@/pages/home/components/TotalCaloriesStats';
+
+export default function Home() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.text}>index</Text>
-    </View>
+    <Box className="mt-10">
+      <TotalCaloriesStats />
+    </Box>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#E6F4FE',
-  },
-  text: {
-    color: '#000',
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-});

@@ -1,9 +1,9 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-export default function User() {
+export default function Profile() {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>user</Text>
+      <Text style={styles.text}>profile</Text>
     </View>
   );
 }

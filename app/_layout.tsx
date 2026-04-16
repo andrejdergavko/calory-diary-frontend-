@@ -29,7 +29,11 @@ export default function RootLayout() {
     <GluestackUIProvider mode="light">
       <GestureHandlerRootView style={{ flex: 1 }}>
         {/* <StatusBar barStyle="light-content" backgroundColor="#25292e" /> */}
-        <Stack>
+        <Stack
+          screenOptions={{
+            contentStyle: { backgroundColor: '#fff' },
+          }}
+        >
           <Stack.Screen name="index" options={{ headerShown: false }} />
         </Stack>
         <TabBar />

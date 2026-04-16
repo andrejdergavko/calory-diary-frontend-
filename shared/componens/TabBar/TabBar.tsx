@@ -5,48 +5,90 @@ import { HStack } from '@/components/ui/hstack';
 import { Text } from '@/components/ui/text';
 import { Pressable } from '@/components/ui/pressable';
 import { View } from 'react-native';
-import { MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
-import { useRouter, usePathname } from 'expo-router';
+import { AntDesign, Ionicons, MaterialIcons } from '@expo/vector-icons';
+import { useRouter, usePathname, RelativePathString } from 'expo-router';
 import type { MaterialCommunityIcons as MCIType } from '@expo/vector-icons';
+import { VStack } from '@/components/ui/vstack';
+import { Icon } from '@/components/ui/icon';
 
-interface NavItem {
-  id: string;
-  label: string;
-  icon: keyof typeof MCIType.glyphMap;
-  route: string;
-}
-
-const NAV_ITEMS: NavItem[] = [
-  { id: 'garden', label: 'САД', icon: 'leaf', route: '/pages/garden' },
-  { id: 'diary', label: 'ДНЕВНИК', icon: 'book-open', route: '/pages/diary' },
-  { id: 'settings', label: 'НАСТРОЙКИ', icon: 'cog', route: '/pages/settings' },
-  { id: 'profile', label: 'ПРОФИЛЬ', icon: 'account', route: '/pages/profile' },
-];
+const TabBarItem = ({
+  icon,
+  handlePress,
+}: {
+  icon: React.ReactNode;
+  handlePress: () => void;
+}) => {
+  return (
+    <Pressable
+      className="w-14 flex flex-col items-center justify-center  active:scale-95 transition-transform"
+      onPress={handlePress}
+    >
+      {icon}
+    </Pressable>
+  );
+};
 
 export const TabBar = () => {
   const router = useRouter();
-  const pathname = usePathname();
+  const currentPathname = usePathname();
+
+  // const isActive = (route: RelativePathString) => {
+  //   return currentPathname === route;
+  // };
+
+  const handlePress = (id: string) => {
+    if (id === 'diary') {
+      router.push('/pages/diary' as RelativePathString);
+    } else if (id === 'stats') {
+      router.push('/pages/stats' as RelativePathString);
+    } else if (id === 'add') {
+      router.push('/pages/add' as RelativePathString);
+    } else if (id === 'settings') {
+      router.push('/pages/settings' as RelativePathString);
+    } else if (id === 'profile') {
+      router.push('/pages/profile' as RelativePathString);
+    }
+  };
 
   return (
-    <Box className="fixed bottom-0 left-0 right-0 z-50 h-[60px]">
-      <Box className="flex flex-row w-full justify-between items-center px-4">
-        <Pressable className="flex flex-col items-center justify-center w-14 active:scale-95 transition-transform">
-          <MaterialIcons name="edit-note" size={24} color="black" />
-          <Text
-            className={`text-[8px] font-bold uppercase tracking-tighter mt-0.5 ${1}`}
-          >
-            Дневник
-          </Text>
-        </Pressable>
+    <Box className="fixed bottom-0 left-0 right-0 z-50 h-[100px]">
+      <Box className="mt-1 flex flex-row w-full justify-between items-center px-4">
+        <TabBarItem
+          icon={
+            <MaterialIcons
+              name="edit-note"
+              size={32}
+              color={
+                currentPathname === '/pages/diary' ? 'primary.500' : 'gray.500'
+              }
+            />
+          }
+          handlePress={() => router.push('/pages/diary' as RelativePathString)}
+        />
 
-        <Pressable className="flex flex-col items-center justify-center w-14 transition-transform">
-          <MaterialIcons name="edit-note" size={24} color="black" />
-          <Text
-            className={`text-[8px] font-bold uppercase tracking-tighter mt-0.5 ${1}`}
-          >
-            Сад
-          </Text>
-        </Pressable>
+        <TabBarItem
+          icon={<Ionicons name="stats-chart" size={24} color="black" />}
+          handlePress={() => router.push('/pages/stats' as RelativePathString)}
+        />
+
+        <TabBarItem
+          icon={<AntDesign name="plus" size={24} color="black" />}
+          handlePress={() => alert('add')}
+        />
+
+        <TabBarItem
+          icon={<Ionicons name="settings-sharp" size={24} color="black" />}
+          handlePress={() =>
+            router.push('/pages/settings' as RelativePathString)
+          }
+        />
+
+        <TabBarItem
+          icon={<Ionicons name="settings-sharp" size={24} color="black" />}
+          handlePress={() =>
+            router.push('/pages/profile' as RelativePathString)
+          }
+        />
       </Box>
     </Box>
   );

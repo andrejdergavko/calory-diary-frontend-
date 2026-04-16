@@ -17,10 +17,9 @@ export default function RootLayout() {
     if (Platform.OS !== 'android') {
       return undefined;
     }
-
     NavigationBar.setBehaviorAsync('overlay-swipe').catch(() => undefined);
-    NavigationBar.setVisibilityAsync('hidden').catch(() => undefined);
-
+    NavigationBar.setVisibilityAsync('visible').catch(() => undefined);
+    NavigationBar.setButtonStyleAsync('dark').catch(() => undefined);
     return () => {
       NavigationBar.setVisibilityAsync('visible').catch(() => undefined);
     };

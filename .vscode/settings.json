@@ -2,5 +2,28 @@
   "editor.codeActionsOnSave": {
     "source.fixAll": "explicit",
     "source.sortMembers": "explicit"
-  }
+  },
+  "files.exclude": {
+    "**/.git": true,
+    "**/.svn": true,
+    "**/.hg": true,
+    "**/.DS_Store": true,
+    "**/Thumbs.db": true,
+    "assets": true,
+    ".expo": true,
+    ".vscode": true,
+    "node_modules": true,
+    ".npmrc": true,
+    ".gitignore": true,
+    "app.json": true,
+    "babel.config.js": true,
+    "eslint.config.js": true,
+    "expo-env.d.ts": true,
+    "metro.config.js": true,
+    "nativewind-env.d.ts": true,
+    "pnpm-lock.yaml": true,
+    "README.md": true,
+    "tsconfig.json": true
+  },
+  "explorerExclude.backup": {}
 }

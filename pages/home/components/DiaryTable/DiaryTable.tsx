@@ -1,9 +1,9 @@
-import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
-import { Row } from './Row';
+import { BodyRow } from './BodyRow';
 import { tableData } from './config';
 import { HeaderRow } from './HeaderRow';
 import { PartOfDay } from './PartOfDay';
+import { TotalRow } from './TotalRow';
 
 export const DiaryTable = () => {
   return (
@@ -21,7 +21,7 @@ export const DiaryTable = () => {
         }
 
         return (
-          <Row
+          <BodyRow
             key={row.data.id || row.data.name}
             id={row.data.id || 0}
             name={row.data.name || ''}
@@ -32,6 +32,7 @@ export const DiaryTable = () => {
           />
         );
       })}
+      <TotalRow protein={10} fat={1} carbs={1} calories={1} />
     </VStack>
   );
 };

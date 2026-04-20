@@ -41,3 +41,8 @@ app-example
 # generated native folders
 /ios
 /android
+
+# code workspace
+calory-diary-frontend.code-workspace
+.vscode/
+.vscode/settings.json

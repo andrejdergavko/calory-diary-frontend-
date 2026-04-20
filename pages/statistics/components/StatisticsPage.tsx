@@ -1,4 +1,4 @@
-import { Text } from '@/components/ui/text';
+import { Text } from '@/shared/componens/ui/text';
 import { StyleSheet, View } from 'react-native';
 
 export const StatisticsPage = () => {

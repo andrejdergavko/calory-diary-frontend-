@@ -1,4 +1,4 @@
-import { VStack } from '@/components/ui/vstack';
+import { VStack } from '@/shared/componens/ui/vstack';
 import { BodyRow } from './BodyRow';
 import { tableData } from './config';
 import { HeaderRow } from './HeaderRow';

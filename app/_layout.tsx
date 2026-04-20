@@ -6,7 +6,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useEffect } from 'react';
 import * as NavigationBar from 'expo-navigation-bar';
 
-import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
+import { GluestackUIProvider } from '@/shared/componens/ui/gluestack-ui-provider';
 import '@/global.css';
 import { TabBar } from '@/shared/componens/TabBar/TabBar';
 

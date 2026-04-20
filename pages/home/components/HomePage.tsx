@@ -1,7 +1,7 @@
-import { Box } from '@/components/ui/box';
+import { Box } from '@/shared/componens/ui/box';
 import { TotalCaloriesStats } from './TotalCaloriesStats';
 import { DiaryTable } from './DiaryTable/DiaryTable';
-import { Text } from '@/components/ui/text';
+import { Text } from '@/shared/componens/ui/text';
 
 export const HomePage = () => {
   return (

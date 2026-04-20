@@ -1,7 +1,7 @@
 'use client';
 
-import { Box } from '@/components/ui/box';
-import { Text } from '@/components/ui/text';
+import { Box } from '@/shared/componens/ui/box';
+import { Text } from '@/shared/componens/ui/text';
 
 const macroData = [
   { label: 'Белки', value: '90', labelClass: 'text-blue-500' },

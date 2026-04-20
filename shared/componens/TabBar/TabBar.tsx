@@ -1,9 +1,9 @@
 'use client';
 import React from 'react';
-import { Box } from '@/components/ui/box';
-import { Pressable } from '@/components/ui/pressable';
+import { Box } from '@/shared/componens/ui/box';
+import { Pressable } from '@/shared/componens/ui/pressable';
 import { usePathname, RelativePathString, router } from 'expo-router';
-import { Icon } from '@/components/ui/icon';
+import { Icon } from '@/shared/componens/ui/icon';
 import {
   NotebookPen,
   ChartNoAxesColumn,

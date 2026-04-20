@@ -1,23 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { SettingsPage } from '@/pages/settings/components/SettingsPage';
 
 export default function Settings() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.text}>settings</Text>
-    </View>
-  );
+  return <SettingsPage />;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#E6F4FE',
-  },
-  text: {
-    color: '#000',
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-});

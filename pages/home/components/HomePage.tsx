@@ -1,0 +1,16 @@
+import { Box } from '@/components/ui/box';
+import { TotalCaloriesStats } from './TotalCaloriesStats';
+import { DiaryTable } from './DiaryTable/DiaryTable';
+import { Text } from '@/components/ui/text';
+
+export const HomePage = () => {
+  return (
+    <Box className=" mt-10">
+      <TotalCaloriesStats />
+      <Text className="px-4 pt-3 text-primary uppercase tracking-widest text-2xs font-bold">
+        Дневник питания
+      </Text>
+      <DiaryTable />
+    </Box>
+  );
+};

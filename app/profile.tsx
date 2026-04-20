@@ -1,23 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { ProfilePage } from '@/pages/profile/components/ProfilePage';
 
 export default function Profile() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.text}>profile</Text>
-    </View>
-  );
+  return <ProfilePage />;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#E6F4FE',
-  },
-  text: {
-    color: '#000',
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-});

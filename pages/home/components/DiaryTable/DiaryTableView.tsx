@@ -11,17 +11,20 @@ import { PartOfDay } from './rows/PartOfDay';
 import { FoodTableData, TableData, TableDataType } from './types';
 import { Icon } from '@/shared/componens/ui/icon';
 import { Edit2, Trash2 } from 'lucide-react-native';
+import { ButtonSpinner } from '@/shared/componens/ui/button';
 
 interface DiaryTableViewProps {
   data: TableData[];
   onDelete?: (entry: FoodTableData) => void;
   onEdit?: (entry: FoodTableData) => void;
+  isDeleting?: boolean;
+  isEditing?: boolean;
 }
 
 const getRowKey = (item: TableData) =>
   item.type === TableDataType.Category
-    ? `category-${item.data.category}`
-    : `food-${item.data.id}`;
+    ? `category-${item.data.category}}`
+    : `food-${item.data.id}}`;
 
 const closeRow = (rowMap: RowMap<TableData> | undefined, rowKey: string) => {
   if (rowMap?.[rowKey]) {
@@ -33,14 +36,14 @@ export const DiaryTableView = ({
   data,
   onDelete,
   onEdit,
+  isDeleting,
+  isEditing,
 }: DiaryTableViewProps) => {
   const handleDelete = (
     rowMap: RowMap<TableData> | undefined,
     rowKey: string,
     item: TableData,
   ) => {
-    closeRow(rowMap, rowKey);
-
     if (item.type === TableDataType.Food) {
       onDelete?.(item);
     }
@@ -74,13 +77,21 @@ export const DiaryTableView = ({
           className="absolute inset-y-0  flex w-[70px] items-center justify-center bg-yellow-400"
           onPress={() => handleEdit(rowMap, rowKey, item)}
         >
-          <Icon as={Edit2} size="xl" color="white" />
+          {isEditing ? (
+            <ButtonSpinner color="white" />
+          ) : (
+            <Icon as={Edit2} size="xl" color="white" />
+          )}
         </TouchableOpacity>
         <TouchableOpacity
           className="absolute inset-y-0 right-0 flex w-[70px] items-center justify-center bg-red-600"
           onPress={() => handleDelete(rowMap, rowKey, item)}
         >
-          <Icon as={Trash2} size="xl" color="white" />
+          {isDeleting ? (
+            <ButtonSpinner color="white" />
+          ) : (
+            <Icon as={Trash2} size="xl" color="white" />
+          )}
         </TouchableOpacity>
       </View>
     );
@@ -127,6 +138,7 @@ export const DiaryTableView = ({
   return (
     <SwipeListView
       data={data}
+      extraData={{ isDeleting, isEditing }}
       keyExtractor={getRowKey}
       renderItem={renderItem}
     />

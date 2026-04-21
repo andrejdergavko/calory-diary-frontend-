@@ -8,7 +8,7 @@ interface MealPayload {
   text: string;
 }
 
-export const useProcessMeal = () => {
+export const useProcessMeal = ({ onSuccess }: { onSuccess: () => void }) => {
   return useMutation({
     mutationKey: [PROCESS_MEAL_QUERY_KEY],
     mutationFn: async (payload: MealPayload) => {
@@ -20,5 +20,6 @@ export const useProcessMeal = () => {
 
       return response.data;
     },
+    onSuccess,
   });
 };

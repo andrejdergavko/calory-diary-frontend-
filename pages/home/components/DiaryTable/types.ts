@@ -5,25 +5,28 @@ export enum TableDataType {
   Food = 'food',
 }
 
+export interface CategoryData {
+  category: PartOfDay;
+  label: string;
+}
+
+export interface FoodData {
+  id: number;
+  name: string;
+  protein: number;
+  fat: number;
+  carbs: number;
+  calories: number;
+  weight: number;
+}
 export interface CategoryTableData {
   type: TableDataType.Category;
-  data: {
-    category: PartOfDay;
-    label: string;
-  };
+  data: CategoryData;
 }
 
 export interface FoodTableData {
   type: TableDataType.Food;
-  data: {
-    id: number;
-    name: string;
-    protein: number;
-    fat: number;
-    carbs: number;
-    calories: number;
-    weight: number;
-  };
+  data: FoodData;
 }
 
 export type TableData = CategoryTableData | FoodTableData;

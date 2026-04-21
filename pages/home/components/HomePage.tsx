@@ -5,7 +5,7 @@ import { Text } from '@/shared/componens/ui/text';
 
 export const HomePage = () => {
   return (
-    <Box className=" mt-10">
+    <Box className="pt-10 h-full flex flex-col">
       <TotalCaloriesStats />
       <Text className="px-4 pt-3 text-primary uppercase tracking-widest text-2xs font-bold">
         Дневник питания

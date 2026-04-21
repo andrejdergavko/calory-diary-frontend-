@@ -1,37 +1,41 @@
 import { VStack } from '@/shared/componens/ui/vstack';
-import { BodyRow } from './BodyRow';
-import { tableData } from './config';
-import { HeaderRow } from './HeaderRow';
-import { PartOfDay } from './PartOfDay';
-import { TotalRow } from './TotalRow';
+import { BodyRow } from './rows/BodyRow';
+import { useTodaysFoodEntries } from '@/modules/food-entry/hooks/useTotaysFoodEntries';
+import { Text } from 'react-native';
+import { useMemo } from 'react';
+import { HeaderRow } from './rows/HeaderRow';
+import { PartOfDay } from './rows/PartOfDay';
+import { TotalRow } from './rows/TotalRow';
+import { mapEntriesToTableData } from './helpers';
+import { TableDataType } from './types';
 
 export const DiaryTable = () => {
+  const { data: todaysFoodEntries = [], isLoading } = useTodaysFoodEntries();
+
+  const tableData = useMemo(
+    () => mapEntriesToTableData(todaysFoodEntries),
+    [todaysFoodEntries],
+  );
+
   return (
     <VStack className="w-full">
       <HeaderRow />
 
-      {tableData.map((row) => {
-        if (row.type === 'category') {
-          return (
-            <PartOfDay
-              key={row.data.category}
-              partOfDay={row.data.category || ''}
-            />
-          );
-        }
+      {isLoading && <Text>Loading...</Text>}
 
-        return (
-          <BodyRow
-            key={row.data.id || row.data.name}
-            id={row.data.id || 0}
-            name={row.data.name || ''}
-            protein={row.data.protein || 0}
-            fat={row.data.fat || 0}
-            carbs={row.data.carbs || 0}
-            calories={row.data.calories || 0}
-          />
-        );
-      })}
+      {!isLoading &&
+        tableData.map((row) => {
+          if (row.type === TableDataType.Category) {
+            return (
+              <PartOfDay
+                key={row.data.category}
+                partOfDay={row.data.label || ''}
+              />
+            );
+          }
+
+          return <BodyRow key={row.data.id} {...row.data} />;
+        })}
       <TotalRow protein={10} fat={1} carbs={1} calories={1} />
     </VStack>
   );

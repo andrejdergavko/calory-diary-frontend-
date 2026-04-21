@@ -1,5 +1,5 @@
 import { Box } from '@/shared/componens/ui/box';
-import { TotalCaloriesStats } from './TotalCaloriesStats';
+import { TotalCaloriesStats } from './TotalCaloriesStats/TotalCaloriesStats';
 import { DiaryTable } from './DiaryTable/DiaryTable';
 import { Text } from '@/shared/componens/ui/text';
 

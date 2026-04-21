@@ -1,3 +1,5 @@
+import { queryClient } from '@/app/_layout';
+import { TODAYS_FOOD_ENTRIES_QUERY_KEY } from '@/modules/food-entry/hooks/useTotaysFoodEntries';
 import { ROUTES } from '@/shared/api/routes';
 import apiClient from '@/shared/lib/axiosClient';
 import { useMutation } from '@tanstack/react-query';
@@ -14,12 +16,17 @@ export const useProcessMeal = ({ onSuccess }: { onSuccess: () => void }) => {
     mutationFn: async (payload: MealPayload) => {
       const response = await apiClient.post(ROUTES.processMeal(), payload);
 
-      if (response.status !== 200) {
+      if (![200, 201].includes(response.status)) {
         throw new Error('Failed to process meal');
       }
 
       return response.data;
     },
-    onSuccess,
+    onSuccess: () => {
+      onSuccess();
+      queryClient.invalidateQueries({
+        queryKey: [TODAYS_FOOD_ENTRIES_QUERY_KEY],
+      });
+    },
   });
 };

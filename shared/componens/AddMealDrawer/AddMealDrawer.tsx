@@ -33,7 +33,6 @@ export const AddMealDrawer = ({
     onSuccess: () => {
       setShowDrawer(false);
       setText('');
-      // add revalidation
     },
   });
 

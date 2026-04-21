@@ -13,9 +13,9 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 LogBox.ignoreAllLogs();
 
-export default function RootLayout() {
-  const queryClient = new QueryClient();
+export const queryClient = new QueryClient();
 
+export default function RootLayout() {
   useEffect(() => {
     if (Platform.OS !== 'android') {
       return undefined;

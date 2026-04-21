@@ -12,7 +12,7 @@ export const BaseRow = ({
 
   return (
     <Box
-      className={`flex flex-row gap-1 justify-between items-center border-b border-typography-50 ${rowClassName}`}
+      className={`flex flex-row gap-1 bg-white justify-between items-center border-b border-typography-50 ${rowClassName}`}
     >
       <Text
         className={`px-4 flex-1 w-full ${commonTextStyle} ${cells[0].className}`}

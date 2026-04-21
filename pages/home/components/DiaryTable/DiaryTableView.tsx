@@ -113,7 +113,7 @@ export const DiaryTableView = ({
         <TouchableHighlight
           underlayColor="white"
           onPress={() => console.log('row pressed')}
-          className="items-center justify-center bg-white"
+          className="items-center justify-center"
         >
           {isCategory ? (
             <PartOfDay partOfDay={item.data.label} />

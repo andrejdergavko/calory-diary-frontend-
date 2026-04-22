@@ -1,7 +1,7 @@
 'use client';
 
 import { Stack } from 'expo-router';
-import { LogBox, Platform } from 'react-native';
+import { LogBox, Platform, StatusBar } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useEffect } from 'react';
 import * as NavigationBar from 'expo-navigation-bar';
@@ -11,6 +11,8 @@ import '@/global.css';
 import { TabBar } from '@/shared/componens/TabBar/TabBar';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
+import { Header } from '@/shared/componens/Header/Header';
+import { Box } from '@/shared/componens/ui/box';
 LogBox.ignoreAllLogs();
 
 export const queryClient = new QueryClient();
@@ -29,10 +31,13 @@ export default function RootLayout() {
   }, []);
 
   return (
-    <GluestackUIProvider mode="light">
+    <GluestackUIProvider mode="light" style={{ backgroundColor: '#FFFFFF' }}>
       <QueryClientProvider client={queryClient}>
         <GestureHandlerRootView style={{ flex: 1 }}>
-          {/* <StatusBar barStyle="light-content" backgroundColor="#25292e" /> */}
+          <StatusBar barStyle="dark-content" backgroundColor="#25292e" />
+          <Box className="mt-[48px]">
+            <Header />
+          </Box>
           <Stack
             screenOptions={{
               contentStyle: { backgroundColor: '#fff' },

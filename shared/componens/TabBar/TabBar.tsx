@@ -4,13 +4,7 @@ import { Box } from '@/shared/componens/ui/box';
 import { Pressable } from '@/shared/componens/ui/pressable';
 import { usePathname, RelativePathString, router } from 'expo-router';
 import { Icon } from '@/shared/componens/ui/icon';
-import {
-  NotebookPen,
-  ChartNoAxesColumn,
-  Plus,
-  Settings,
-  User,
-} from 'lucide-react-native';
+import { NotebookPen, ChartNoAxesColumn, Plus } from 'lucide-react-native';
 import { AddMealDrawer } from '../AddMealDrawer/AddMealDrawer';
 
 const TabBarItem = ({
@@ -26,7 +20,7 @@ const TabBarItem = ({
 }) => {
   return (
     <Pressable
-      className={`p-3 w-14 flex flex-col items-center justify-center active:scale-95 transition-transform `}
+      className={`w-[60px] flex flex-col items-center justify-center active:scale-95 transition-transforms`}
       onPress={handlePress}
     >
       <Icon
@@ -58,38 +52,25 @@ export const TabBar = () => {
       icon: ChartNoAxesColumn,
       handlePress: () => router.push('/statistics' as RelativePathString),
     },
-    {
-      id: 'add',
-      path: '/add',
-      icon: Plus,
-      handlePress: () => setShowAddMealDrawer(true),
-    },
-    {
-      id: 'settings',
-      path: '/settings',
-      icon: Settings,
-      handlePress: () => router.push('/settings' as RelativePathString),
-    },
-    {
-      id: 'profile',
-      path: '/profile',
-      icon: User,
-      handlePress: () => router.push('/profile' as RelativePathString),
-    },
   ];
 
   return (
     <>
-      <Box className="fixed bottom-0 left-0 right-0 z-50 h-[110px]">
-        <Box className="mt-2 flex flex-row w-full justify-between items-center px-4">
-          {tabBarItems.map((item) => (
-            <TabBarItem
-              key={item.id}
-              {...item}
-              isActive={currentPathname === item.path}
-            />
-          ))}
-        </Box>
+      <Box className="fixed w-[250px] bg-white bottom-[60px] left-[50%] translate-x-[-50%] p-2.5 rounded-[22px] z-50 flex flex-row">
+        <Pressable
+          className={`w-[100px] p-3 mr-3 flex flex-row items-center justify-center gap-2 bg-primary-500 rounded-[18px]`}
+          onPress={() => setShowAddMealDrawer(true)}
+        >
+          <Icon as={Plus} size="xl" className={`text-typography-100`} />
+        </Pressable>
+
+        {tabBarItems.map((item) => (
+          <TabBarItem
+            key={item.id}
+            {...item}
+            isActive={currentPathname === item.path}
+          />
+        ))}
       </Box>
       <AddMealDrawer
         showDrawer={showAddMealDrawer}

@@ -31,7 +31,7 @@ export default function RootLayout() {
   }, []);
 
   return (
-    <GluestackUIProvider mode="light" style={{ backgroundColor: '#FFFFFF' }}>
+    <GluestackUIProvider mode="light" style={{ backgroundColor: '#EDEDED' }}>
       <QueryClientProvider client={queryClient}>
         <GestureHandlerRootView style={{ flex: 1 }}>
           <StatusBar barStyle="dark-content" />
@@ -40,7 +40,7 @@ export default function RootLayout() {
           </Box>
           <Stack
             screenOptions={{
-              contentStyle: { backgroundColor: '#FFFFFF' },
+              contentStyle: { backgroundColor: '#EDEDED' },
             }}
           >
             <Stack.Screen name="index" options={{ headerShown: false }} />

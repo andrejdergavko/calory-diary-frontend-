@@ -47,4 +47,4 @@ calory-diary-frontend.code-workspace
 .vscode/
 .vscode/settings.json
 
-build-*.apk
+build-*.*

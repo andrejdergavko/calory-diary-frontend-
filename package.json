@@ -9,8 +9,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "expo lint",
-    "build:prod:android": "eas build --platform android --profile production",
-    "build:prod:ios": "eas build --platform ios --profile production --local",
+    "build:prod:android": "eas build --platform android --profile production --local",
+    "build:prod:ios": "eas build --platform ios --profile production --local --local",
     "build:dev:all": "eas build --platform all --profile development --local",
     "build:dev:android": "eas build --platform android --profile development --local",
     "build:dev:ios": "eas build --platform ios --profile development --local"

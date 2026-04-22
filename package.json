@@ -8,7 +8,12 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "build:prod:android": "eas build --platform android --profile production",
+    "build:prod:ios": "eas build --platform ios --profile production --local",
+    "build:dev:all": "eas build --platform all --profile development --local",
+    "build:dev:android": "eas build --platform android --profile development --local",
+    "build:dev:ios": "eas build --platform ios --profile development --local"
   },
   "dependencies": {
     "@expo/html-elements": "^0.12.5",
@@ -29,6 +34,7 @@
     "axios": "^1.15.1",
     "expo": "~54.0.33",
     "expo-constants": "~18.0.13",
+    "expo-dev-client": "~6.0.20",
     "expo-font": "~14.0.11",
     "expo-haptics": "~15.0.8",
     "expo-image": "~3.0.11",

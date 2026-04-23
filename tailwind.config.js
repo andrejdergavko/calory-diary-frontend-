@@ -23,18 +23,16 @@ module.exports = {
     extend: {
       colors: {
         primary: {
-          0: 'rgb(var(--color-primary-0)/<alpha-value>)',
-          50: 'rgb(var(--color-primary-50)/<alpha-value>)',
-          100: 'rgb(var(--color-primary-100)/<alpha-value>)',
-          200: 'rgb(var(--color-primary-200)/<alpha-value>)',
-          300: 'rgb(var(--color-primary-300)/<alpha-value>)',
-          400: 'rgb(var(--color-primary-400)/<alpha-value>)',
-          500: 'rgb(var(--color-primary-500)/<alpha-value>)',
-          600: 'rgb(var(--color-primary-600)/<alpha-value>)',
-          700: 'rgb(var(--color-primary-700)/<alpha-value>)',
-          800: 'rgb(var(--color-primary-800)/<alpha-value>)',
-          900: 'rgb(var(--color-primary-900)/<alpha-value>)',
-          950: 'rgb(var(--color-primary-950)/<alpha-value>)',
+          50: '#e9fbe4',
+          100: '#cbedc2',
+          200: '#abdf9d',
+          300: '#8bd278',
+          400: '#6bc653',
+          500: '#51ac39',
+          600: '#3e862c',
+          700: '#2b601e',
+          800: '#173a0f',
+          900: '#021500',
         },
         secondary: {
           0: 'rgb(var(--color-secondary-0)/<alpha-value>)',

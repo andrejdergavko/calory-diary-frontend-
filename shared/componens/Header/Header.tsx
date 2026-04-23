@@ -1,6 +1,10 @@
 import { Text } from '@/shared/componens/ui/text';
 import { Box } from '@/shared/componens/ui/box';
-import { Avatar, AvatarImage } from '@/shared/componens/ui/avatar';
+import {
+  Avatar,
+  AvatarFallbackText,
+  AvatarImage,
+} from '@/shared/componens/ui/avatar';
 import { VStack } from '../ui/vstack';
 import { HStack } from '../ui/hstack';
 import { Heading } from '../ui/heading';
@@ -12,16 +16,16 @@ export const Header = () => {
     <Box className="flex flex-row justify-between items-center px-4 ">
       <Box className="w-full flex flex-row justify-between gap-2">
         <HStack className="flex flex-row items-center gap-3">
-          <Avatar className="bg-orange-600">
-            <AvatarImage
+          <Avatar className="bg-background-900">
+            {/* <AvatarImage
               source={{
                 uri: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80',
               }}
               className=" rounded-full"
-            />
-            {/* <AvatarFallbackText className="text-white">
+            /> */}
+            <AvatarFallbackText className="text-white">
               Arlene McCoy
-            </AvatarFallbackText> */}
+            </AvatarFallbackText>
           </Avatar>
           <VStack>
             <Text className="text-sm font-light text-typography-400">

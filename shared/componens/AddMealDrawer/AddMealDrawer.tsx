@@ -22,31 +22,39 @@ import { TextInput, TextInputProps } from 'react-native';
 export const AddMealDrawer = ({
   showDrawer,
   setShowDrawer,
+  isProcessingMeal,
+  setIsProcessingMeal,
 }: {
   showDrawer: boolean;
   setShowDrawer: (show: boolean) => void;
+  isProcessingMeal: boolean;
+  setIsProcessingMeal: (isProcessing: boolean) => void;
 }) => {
   const textInputRef = useRef<TextInput | null>(null);
   const textValueRef = useRef('');
   const keyboardHeight = useKeyboardHeight();
-  const { mutate: processMeal, isPending } = useProcessMeal({
+  const { mutate: processMeal } = useProcessMeal({
     onSuccess: () => {
       setShowDrawer(false);
       textValueRef.current = '';
       textInputRef.current?.clear();
     },
+    onSettled: () => setIsProcessingMeal(false),
   });
 
   useEffect(() => {
     if (showDrawer) {
       setTimeout(() => textInputRef.current?.focus(), 50);
+      setTimeout(() => textInputRef.current?.focus(), 100);
     }
   }, [showDrawer]);
 
   const handleProcessMeal = () => {
     const trimmedText = textValueRef.current.trim();
     if (!trimmedText) return;
+    setIsProcessingMeal(true);
     processMeal({ text: trimmedText });
+    setShowDrawer(false);
   };
 
   return (
@@ -82,10 +90,10 @@ export const AddMealDrawer = ({
           <Button
             variant="solid"
             className="w-full h-[50px] mt-3 rounded-[18px]"
-            isDisabled={isPending}
+            isDisabled={isProcessingMeal}
             onPress={handleProcessMeal}
           >
-            {isPending ? (
+            {isProcessingMeal ? (
               <ButtonSpinner color="white" />
             ) : (
               <ButtonText>Добавить</ButtonText>

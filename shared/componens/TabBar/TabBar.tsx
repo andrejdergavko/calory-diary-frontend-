@@ -6,6 +6,7 @@ import { usePathname, RelativePathString, router } from 'expo-router';
 import { Icon } from '@/shared/componens/ui/icon';
 import { NotebookPen, ChartNoAxesColumn, Plus } from 'lucide-react-native';
 import { AddMealDrawer } from '../AddMealDrawer/AddMealDrawer';
+import { ButtonSpinner } from '../ui/button';
 
 const TabBarItem = ({
   id,
@@ -37,6 +38,7 @@ const TabBarItem = ({
 export const TabBar = () => {
   const currentPathname = usePathname();
   const [showAddMealDrawer, setShowAddMealDrawer] = useState(false);
+  const [isProcessingMeal, setIsProcessingMeal] = useState(false);
 
   const tabBarItems = [
     {
@@ -61,7 +63,11 @@ export const TabBar = () => {
           className={`w-[100px] p-3 mr-3 flex flex-row items-center justify-center gap-2 bg-primary-500 rounded-[18px]`}
           onPress={() => setShowAddMealDrawer(true)}
         >
-          <Icon as={Plus} size="xl" className={`text-typography-100`} />
+          {isProcessingMeal ? (
+            <ButtonSpinner className="text-typography-100" />
+          ) : (
+            <Icon as={Plus} size="xl" className={`text-typography-100`} />
+          )}
         </Pressable>
 
         {tabBarItems.map((item) => (
@@ -75,6 +81,8 @@ export const TabBar = () => {
       <AddMealDrawer
         showDrawer={showAddMealDrawer}
         setShowDrawer={setShowAddMealDrawer}
+        setIsProcessingMeal={setIsProcessingMeal}
+        isProcessingMeal={isProcessingMeal}
       />
     </>
   );

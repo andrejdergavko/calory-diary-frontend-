@@ -10,7 +10,13 @@ interface MealPayload {
   text: string;
 }
 
-export const useProcessMeal = ({ onSuccess }: { onSuccess: () => void }) => {
+export const useProcessMeal = ({
+  onSuccess,
+  onSettled,
+}: {
+  onSuccess: () => void;
+  onSettled: () => void;
+}) => {
   return useMutation({
     mutationKey: [PROCESS_MEAL_QUERY_KEY],
     mutationFn: async (payload: MealPayload) => {
@@ -28,5 +34,6 @@ export const useProcessMeal = ({ onSuccess }: { onSuccess: () => void }) => {
         queryKey: [TODAYS_FOOD_ENTRIES_QUERY_KEY],
       });
     },
+    onSettled,
   });
 };

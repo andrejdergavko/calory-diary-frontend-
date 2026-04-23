@@ -2,7 +2,7 @@ import { ROUTES } from '@/shared/api/routes';
 import apiClient from '@/shared/lib/axiosClient';
 import { useMutation } from '@tanstack/react-query';
 import { TODAYS_FOOD_ENTRIES_QUERY_KEY } from './useTotaysFoodEntries';
-import { queryClient } from '@/app/_layout';
+import { queryClient } from '@/shared/lib/query-client';
 
 export const DELETE_FOOD_ENTRY_QUERY_KEY = 'DELETE_FOOD_ENTRY';
 

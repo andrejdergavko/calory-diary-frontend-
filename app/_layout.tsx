@@ -9,13 +9,12 @@ import * as NavigationBar from 'expo-navigation-bar';
 import { GluestackUIProvider } from '@/shared/componens/ui/gluestack-ui-provider';
 import '@/global.css';
 import { TabBar } from '@/shared/componens/TabBar/TabBar';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { queryClient } from '@/shared/lib/query-client';
 
 import { Header } from '@/shared/componens/Header/Header';
 import { Box } from '@/shared/componens/ui/box';
 LogBox.ignoreAllLogs();
-
-export const queryClient = new QueryClient();
 
 export default function RootLayout() {
   useEffect(() => {

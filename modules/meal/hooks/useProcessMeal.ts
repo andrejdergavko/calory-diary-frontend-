@@ -1,4 +1,4 @@
-import { queryClient } from '@/app/_layout';
+import { queryClient } from '@/shared/lib/query-client';
 import { TODAYS_FOOD_ENTRIES_QUERY_KEY } from '@/modules/food-entry/hooks/useTotaysFoodEntries';
 import { ROUTES } from '@/shared/api/routes';
 import apiClient from '@/shared/lib/axiosClient';

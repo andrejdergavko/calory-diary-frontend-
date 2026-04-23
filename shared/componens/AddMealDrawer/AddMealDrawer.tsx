@@ -13,7 +13,7 @@ import {
   ButtonText,
 } from '@/shared/componens/ui/button';
 import { Textarea, TextareaInput } from '@/shared/componens/ui/textarea';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { CloseIcon, Icon } from '../ui/icon';
 import { useKeyboardHeight } from '@/shared/hooks/useKeyboardHeight';
 import { useProcessMeal } from '@/modules/meal/hooks/useProcessMeal';
@@ -28,9 +28,7 @@ export const AddMealDrawer = ({
 }) => {
   const textInputRef = useRef<TextInput | null>(null);
   const textValueRef = useRef('');
-
   const keyboardHeight = useKeyboardHeight();
-
   const { mutate: processMeal, isPending } = useProcessMeal({
     onSuccess: () => {
       setShowDrawer(false);
@@ -38,6 +36,12 @@ export const AddMealDrawer = ({
       textInputRef.current?.clear();
     },
   });
+
+  useEffect(() => {
+    if (showDrawer) {
+      setTimeout(() => textInputRef.current?.focus(), 50);
+    }
+  }, [showDrawer]);
 
   const handleProcessMeal = () => {
     const trimmedText = textValueRef.current.trim();
@@ -48,27 +52,27 @@ export const AddMealDrawer = ({
   return (
     <Drawer
       isOpen={showDrawer}
-      size="md"
       anchor="bottom"
       onClose={() => setShowDrawer(false)}
-      initialFocusRef={textInputRef}
     >
       <DrawerBackdrop />
       <DrawerContent
-        className="h-[410px]"
+        className="h-[294] rounded-[22px]"
         style={[{ marginBottom: keyboardHeight }]}
+        transition={{ type: 'timing', duration: 0 }}
       >
         <DrawerHeader className="mb-3">
-          <Text className="text-[16px]">Расскажите про свой прием пищи </Text>
+          <Text className="text-[16px] pl-1">
+            Расскажите про свой прием пищи
+          </Text>
           <DrawerCloseButton>
             <Icon className="w-7 h-7" as={CloseIcon} />
           </DrawerCloseButton>
         </DrawerHeader>
-        <DrawerBody keyboardShouldPersistTaps="handled">
-          <Textarea className="w-full h-[200px]">
+        <DrawerBody keyboardShouldPersistTaps="handled" className="m-0">
+          <Textarea className="w-full p-2 h-[100px] rounded-[18px]">
             <TextareaInput
               ref={textInputRef as React.Ref<TextInputProps | null>}
-              placeholder=""
               onChangeText={(value) => {
                 textValueRef.current = value;
               }}
@@ -77,7 +81,7 @@ export const AddMealDrawer = ({
 
           <Button
             variant="solid"
-            className="w-full h-[50px] mt-5"
+            className="w-full h-[50px] mt-3 rounded-[18px]"
             isDisabled={isPending}
             onPress={handleProcessMeal}
           >

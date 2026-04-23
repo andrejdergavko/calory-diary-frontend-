@@ -81,24 +81,24 @@ export const TotalCaloriesStats = () => {
   ];
 
   return (
-    <Box className="m-0 p-6 h-[250px] bg-background-900">
-      <HStack className="gap-6 items-center">
+    <Box className="m-0 p-4 h-[236px] bg-background-900">
+      <HStack className="gap-8 px-4 items-center">
         <Box className="grow items-center justify-center flex">
           <DonutChart
             size={127}
-            strokeWidth={6}
+            strokeWidth={4}
             progress={caloriesProgress}
             color="#C6C6C6"
             backgroundColor="#3E3E3E"
           >
             <VStack className="items-center gap-1">
-              <Text className="text-md  text-typography-500 tracking-tight">
+              <Text className="text-md text-typography-500 tracking-tight">
                 Ккал
               </Text>
-              <Text className="text-3xl font-medium text-typography-300 tracking-tight">
+              <Text className="text-3xl font-medium text-typography-100 tracking-tight">
                 {totals.calories.toLocaleString('ru-RU')}
               </Text>
-              <Text className="text-xs font-bold text-typography-100 tracking-[0.25em] uppercase">
+              <Text className="text-xs font-bold text-typography-300 tracking-[0.25em] uppercase">
                 /{dailyGoal.toLocaleString('ru-RU')}
               </Text>
             </VStack>

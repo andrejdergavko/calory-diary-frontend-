@@ -19,13 +19,13 @@ export const BaseRow = ({
       >
         {cells[0].data}
       </Text>
-      <Text className={`w-[25px] ${commonTextStyle} ${cells[1].className}`}>
+      <Text className={`w-[27px] ${commonTextStyle} ${cells[1].className}`}>
         {cells[1].data}
       </Text>
-      <Text className={`w-[25px] ${commonTextStyle} ${cells[2].className}`}>
+      <Text className={`w-[27px] ${commonTextStyle} ${cells[2].className}`}>
         {cells[2].data}
       </Text>
-      <Text className={`w-[25px] ${commonTextStyle} ${cells[3].className}`}>
+      <Text className={`w-[27px] ${commonTextStyle} ${cells[3].className}`}>
         {cells[3].data}
       </Text>
       <Text className={`w-[35px] ${commonTextStyle} ${cells[4].className}`}>

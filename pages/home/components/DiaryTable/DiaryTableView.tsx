@@ -141,6 +141,7 @@ export const DiaryTableView = ({
       extraData={{ isDeleting, isEditing }}
       keyExtractor={getRowKey}
       renderItem={renderItem}
+      contentContainerStyle={{ paddingBottom: 150 }}
     />
   );
 };

@@ -1,19 +1,17 @@
 import { Box } from '@/shared/componens/ui/box';
 import { TotalCaloriesStats } from './TotalCaloriesStats/TotalCaloriesStats';
-// import { DiaryTable } from './DiaryTable/DiaryTable';
-// import { Text } from '@/shared/componens/ui/text';
+import { DiaryTable } from './DiaryTable/DiaryTable';
 
 export const HomePage = () => {
   return (
     <Box className="h-full flex flex-col">
-      <Box className="mt-5">
+      <Box className="mt-2">
         <TotalCaloriesStats />
       </Box>
 
-      {/* <Text className="px-4 pt-3 text-primary uppercase tracking-widest text-2xs font-bold">
-        Дневник питания
-      </Text>
-      <DiaryTable /> */}
+      <Box className="flex-1 mt-[-80px] bg-white shadow">
+        <DiaryTable />
+      </Box>
     </Box>
   );
 };

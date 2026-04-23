@@ -56,7 +56,7 @@ export const TabBar = () => {
 
   return (
     <>
-      <Box className="fixed w-[250px] bg-white bottom-[60px] left-[50%] translate-x-[-50%] p-2.5 rounded-[22px] z-50 flex flex-row">
+      <Box className="absolute w-[250px] bg-white bottom-[60px] left-[50%] translate-x-[-50%] border border-typography-50 p-2.5 rounded-[22px] z-50 flex flex-row">
         <Pressable
           className={`w-[100px] p-3 mr-3 flex flex-row items-center justify-center gap-2 bg-primary-500 rounded-[18px]`}
           onPress={() => setShowAddMealDrawer(true)}

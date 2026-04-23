@@ -81,7 +81,7 @@ export const TotalCaloriesStats = () => {
   ];
 
   return (
-    <VStack className="mx-4 p-6 bg-background-900 rounded-6xl shadow">
+    <Box className="m-0 p-6 h-[250px] bg-background-900">
       <HStack className="gap-6 items-center">
         <Box className="grow items-center justify-center flex">
           <DonutChart
@@ -116,6 +116,6 @@ export const TotalCaloriesStats = () => {
           ))}
         </VStack>
       </HStack>
-    </VStack>
+    </Box>
   );
 };

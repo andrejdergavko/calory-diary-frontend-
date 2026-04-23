@@ -34,7 +34,7 @@ export default function RootLayout() {
       <QueryClientProvider client={queryClient}>
         <GestureHandlerRootView style={{ flex: 1 }}>
           <StatusBar barStyle="dark-content" />
-          <Box className="mt-[50px]">
+          <Box className="mt-[40px]">
             <Header />
           </Box>
           <Stack

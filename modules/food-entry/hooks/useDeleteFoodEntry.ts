@@ -3,6 +3,7 @@ import apiClient from '@/shared/lib/axiosClient';
 import { useMutation } from '@tanstack/react-query';
 import { TODAYS_FOOD_ENTRIES_QUERY_KEY } from './useTotaysFoodEntries';
 import { queryClient } from '@/shared/lib/query-client';
+import { requestTotalCaloriesWidgetRefresh } from '@/modules/widget/total-calories-widget/helpers';
 
 export const DELETE_FOOD_ENTRY_QUERY_KEY = 'DELETE_FOOD_ENTRY';
 
@@ -23,6 +24,7 @@ export const useDeleteFoodEntry = (onSuccess?: () => void) => {
         queryKey: [TODAYS_FOOD_ENTRIES_QUERY_KEY],
       });
       onSuccess?.();
+      void requestTotalCaloriesWidgetRefresh();
     },
   });
 };

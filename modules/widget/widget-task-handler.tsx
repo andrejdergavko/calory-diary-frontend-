@@ -60,10 +60,14 @@ export async function widgetTaskHandler(props: WidgetTaskHandlerProps) {
       if (props.clickAction === 'OPEN_APP') {
         Linking.openURL('androidwidgetapp://home');
         break;
+      } else if (props.clickAction === 'OPEN_URI') {
+        Linking.openURL(props.clickActionData?.uri as string);
+        break;
       }
 
       break;
     }
+
     default:
       break;
   }

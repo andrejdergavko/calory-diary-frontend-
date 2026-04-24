@@ -48,3 +48,5 @@ calory-diary-frontend.code-workspace
 .vscode/settings.json
 
 build-*.*
+
+notes.txt

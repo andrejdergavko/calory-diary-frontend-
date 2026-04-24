@@ -14,7 +14,7 @@ import { Platform } from 'react-native';
 export const renderTotalCaloriesWidget = async (
   props: WidgetTaskHandlerProps,
 ) => {
-  props.renderWidget(<TotalCaloriesWidget totals={initialTotals} loading />);
+  props.renderWidget(<TotalCaloriesWidget totals={initialTotals} />);
 
   const totals = await fetchTotals();
 

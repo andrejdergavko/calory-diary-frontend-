@@ -2,7 +2,7 @@ import { View, type ViewStyle } from 'react-native';
 import React from 'react';
 import { Svg, Circle } from 'react-native-svg';
 
-type DonutChartProps = {
+export type DonutChartProps = {
   size?: number;
   strokeWidth?: number;
   progress: number;

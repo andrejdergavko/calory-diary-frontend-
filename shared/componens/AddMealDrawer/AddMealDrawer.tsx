@@ -89,7 +89,7 @@ export const AddMealDrawer = ({
 
           <Button
             variant="solid"
-            className="w-full h-[50px] mt-3 rounded-[18px]"
+            className="w-full h-[50px] bg-background-900 mt-3 rounded-[18px]"
             isDisabled={isProcessingMeal}
             onPress={handleProcessMeal}
           >

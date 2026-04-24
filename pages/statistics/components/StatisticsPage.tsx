@@ -20,7 +20,7 @@ export const StatisticsPage = () => {
             />
           )}
           width={320}
-          height={200}
+          height={100}
         />
       </View>
     </View>

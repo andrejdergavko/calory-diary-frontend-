@@ -3,6 +3,7 @@ import { TODAYS_FOOD_ENTRIES_QUERY_KEY } from '@/modules/food-entry/hooks/useTot
 import { ROUTES } from '@/shared/api/routes';
 import apiClient from '@/shared/lib/axiosClient';
 import { useMutation } from '@tanstack/react-query';
+import { requestTotalCaloriesWidgetRefresh } from '@/modules/widget/total-calories-widget/helpers';
 
 export const PROCESS_MEAL_QUERY_KEY = 'PROCESS_MEAL';
 
@@ -33,6 +34,7 @@ export const useProcessMeal = ({
       queryClient.invalidateQueries({
         queryKey: [TODAYS_FOOD_ENTRIES_QUERY_KEY],
       });
+      void requestTotalCaloriesWidgetRefresh();
     },
     onSettled,
   });

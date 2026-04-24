@@ -1,3 +1,4 @@
+'use no memo';
 import React from 'react';
 import type { ColorProp } from 'react-native-android-widget';
 import {
@@ -62,7 +63,7 @@ export function CounterWidget({
         }}
       >
         <ImageWidget
-          image={require('../../assets/images/icon.png')}
+          image={require('../../../assets/images/icon.png')}
           imageWidth={14}
           imageHeight={14}
           radius={3}

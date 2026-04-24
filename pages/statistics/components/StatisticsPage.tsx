@@ -1,4 +1,4 @@
-import { HelloWidget } from '@/modules/widget/HeloWidget';
+import { TotalCaloriesWidget } from '@/modules/widget/total-calories-widget/TotalCaloriesWidget';
 import { Text } from '@/shared/componens/ui/text';
 import { StyleSheet, View } from 'react-native';
 import { WidgetPreview } from 'react-native-android-widget';
@@ -9,7 +9,16 @@ export const StatisticsPage = () => {
       <Text style={styles.text}>StatisticsPage</Text>
       <View style={styles.container}>
         <WidgetPreview
-          renderWidget={() => <HelloWidget />}
+          renderWidget={() => (
+            <TotalCaloriesWidget
+              totals={{
+                calories: 100,
+                protein: 10,
+                fat: 10,
+                carbs: 10,
+              }}
+            />
+          )}
           width={320}
           height={200}
         />

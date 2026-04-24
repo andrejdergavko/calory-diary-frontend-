@@ -69,6 +69,18 @@
               "previewImage": "./assets/images/icon.png",
               "updatePeriodMillis": 1800000,
               "resizeMode": "horizontal|vertical"
+            },
+            {
+              "name": "TotalCalories",
+              "label": "Nutrition Summary",
+              "minWidth": "320dp",
+              "minHeight": "160dp",
+              "targetCellWidth": 5,
+              "targetCellHeight": 3,
+              "description": "Daily calories and macros progress",
+              "previewImage": "./assets/images/icon.png",
+              "updatePeriodMillis": 900000,
+              "resizeMode": "horizontal|vertical"
             }
           ]
         }

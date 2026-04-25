@@ -50,6 +50,7 @@ export const AddMealDrawer = ({
     if (showDrawer) {
       setTimeout(() => textInputRef.current?.focus(), 50);
       setTimeout(() => textInputRef.current?.focus(), 100);
+      setTimeout(() => textInputRef.current?.focus(), 500);
     }
   }, [showDrawer]);
 
@@ -91,6 +92,7 @@ export const AddMealDrawer = ({
                   onChangeText={(value) => {
                     textValueRef.current = value;
                   }}
+                  autoFocus={true}
                 />
               </Textarea>
 

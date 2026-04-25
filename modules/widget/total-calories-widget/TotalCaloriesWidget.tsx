@@ -1,15 +1,13 @@
 'use no memo';
 import React from 'react';
 import { FlexWidget } from 'react-native-android-widget';
-import { initialTotals } from './helpers';
+import { initialMacroTargets, initialTotals } from './helpers';
 import { Totals } from './types';
 import WNutrientIndicator from './components/WNutrientIndicator';
 import WCaloriesIndicator from './components/WCaloriesIndicator';
 import WAddMealButton from './components/WAddMealButton';
 import { WIDGET_HOME_URI, WIDGET_OPEN_URI_ACTION } from '../constants';
-
-const dailyGoal = 2330;
-const macroGoal = 100;
+import { MacroTargets } from '@/modules/macro-targets/types';
 
 const nutrientMap = [
   { label: 'Белки', key: 'protein' },
@@ -21,15 +19,21 @@ const calculatePercentage = (value: number, goal: number) =>
   Math.min(100, Math.round((goal > 0 ? value / goal : 0) * 100));
 
 export interface TotalCaloriesWidgetProps {
-  totals?: Totals;
+  totals?: Partial<Totals>;
+  macroTargets?: Partial<MacroTargets>;
 }
 
 export function TotalCaloriesWidget({
   totals = initialTotals,
+  macroTargets = initialMacroTargets,
 }: TotalCaloriesWidgetProps) {
   const macroRows = nutrientMap.map((nutrient) => {
-    const value = totals[nutrient.key];
-    const percent = calculatePercentage(value, macroGoal);
+    const value = totals?.[nutrient.key] ?? 0;
+    const percent = calculatePercentage(
+      value ?? 0,
+      macroTargets?.[nutrient.key] ?? 0,
+    );
+
     return {
       ...nutrient,
       value,
@@ -62,8 +66,8 @@ export function TotalCaloriesWidget({
           <WNutrientIndicator
             key={row.label}
             label={row.label}
-            value={row.value}
-            goal={macroGoal}
+            value={row.value ?? 0}
+            goal={macroTargets?.[row.key] ?? 0}
           />
         ))}
       </FlexWidget>
@@ -77,7 +81,10 @@ export function TotalCaloriesWidget({
           alignItems: 'center',
         }}
       >
-        <WCaloriesIndicator calories={totals.calories} goal={dailyGoal} />
+        <WCaloriesIndicator
+          calories={totals?.['calories'] ?? 0}
+          goal={macroTargets?.['calories'] ?? 0}
+        />
       </FlexWidget>
 
       <WAddMealButton />

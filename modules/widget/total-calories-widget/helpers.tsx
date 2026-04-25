@@ -10,24 +10,35 @@ import { ROUTES } from '@/shared/api/routes';
 import type { TodaysFoodEntriesResponse } from '@/modules/food-entry/hooks/useTotaysFoodEntries';
 import { Totals } from './types';
 import { Platform } from 'react-native';
+import { MacroTargets } from '@/modules/macro-targets/types';
 
 export const renderTotalCaloriesWidget = async (
   props: WidgetTaskHandlerProps,
 ) => {
   props.renderWidget(<TotalCaloriesWidget totals={initialTotals} />);
 
-  const totals = await fetchTotals();
+  const totals = await fetchTotalsAndMacros();
 
-  props.renderWidget(<TotalCaloriesWidget totals={totals} />);
+  props.renderWidget(
+    <TotalCaloriesWidget
+      totals={totals?.totals}
+      macroTargets={totals?.macroTargets}
+    />,
+  );
 };
 
 export async function refreshTotalCaloriesWidget() {
   try {
-    const totals = await fetchTotals();
+    const totals = await fetchTotalsAndMacros();
 
     await requestWidgetUpdate({
       widgetName: TOTAL_CALORIES_WIDGET_NAME,
-      renderWidget: () => <TotalCaloriesWidget totals={totals} />,
+      renderWidget: () => (
+        <TotalCaloriesWidget
+          totals={totals?.totals}
+          macroTargets={totals?.macroTargets}
+        />
+      ),
       widgetNotFound: () => {
         console.info('[Widget] No TotalCalories widget found to refresh');
       },
@@ -44,6 +55,13 @@ export const initialTotals: Totals = {
   carbs: 0,
 };
 
+export const initialMacroTargets: MacroTargets = {
+  calories: 0,
+  protein: 0,
+  carbs: 0,
+  fat: 0,
+};
+
 export const totalsFromEntries = (
   entries: TodaysFoodEntriesResponse[],
 ): Totals =>
@@ -57,21 +75,31 @@ export const totalsFromEntries = (
     { ...initialTotals },
   );
 
-export const fetchTotals = async (): Promise<Totals> => {
+export const fetchTotalsAndMacros = async (): Promise<{
+  totals?: Totals;
+  macroTargets?: MacroTargets;
+}> => {
   try {
-    const response = await apiClient.get<TodaysFoodEntriesResponse[]>(
-      ROUTES.getTodaysFoodEntries(),
-    );
+    const [totalsResponse, macroTargetsResponse] = await Promise.all([
+      apiClient.get<TodaysFoodEntriesResponse[]>(ROUTES.getTodaysFoodEntries()),
+      apiClient.get<MacroTargets>(ROUTES.macroTargets()),
+    ]);
 
-    if (response.status !== 200) {
-      console.warn('[Widget] Failed to fetch totals', response.status);
-      return initialTotals;
+    if (
+      ![200, 201].includes(totalsResponse.status) ||
+      ![200, 201].includes(macroTargetsResponse.status)
+    ) {
+      console.warn('[Widget] Failed to fetch totals and macros');
+      return {};
     }
 
-    return totalsFromEntries(response.data);
+    return {
+      totals: totalsFromEntries(totalsResponse.data),
+      macroTargets: macroTargetsResponse.data,
+    };
   } catch (error) {
     console.warn('[Widget] Failed to fetch totals', error);
-    return initialTotals;
+    return {};
   }
 };
 

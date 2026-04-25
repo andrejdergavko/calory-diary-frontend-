@@ -9,8 +9,7 @@ import { calculateTotals } from './utils';
 import { useTodaysFoodEntries } from '@/modules/food-entry/hooks/useTotaysFoodEntries';
 import { HStack } from '@/shared/componens/ui/hstack';
 import { VStack } from '@/shared/componens/ui/vstack';
-
-const dailyGoal = 2330;
+import { useMacroTargets } from '@/modules/macro-targets/hooks/useMacroTargets';
 
 const NutrientIndicator = ({
   nutrient,
@@ -49,17 +48,18 @@ const NutrientIndicator = ({
 
 export const TotalCaloriesStats = () => {
   const { data: todaysFoodEntries = [] } = useTodaysFoodEntries();
+  const { data: macroTargets } = useMacroTargets();
 
   const totals = calculateTotals(todaysFoodEntries);
   const caloriesProgress = useMemo(
     () =>
       Math.min(
         100,
-        totals.calories && dailyGoal
-          ? Math.round((totals.calories / dailyGoal) * 100)
+        totals.calories && macroTargets?.calories
+          ? Math.round((totals.calories / macroTargets?.calories) * 100)
           : 0,
       ),
-    [totals.calories],
+    [totals.calories, macroTargets?.calories],
   );
 
   const macroData = [
@@ -67,16 +67,19 @@ export const TotalCaloriesStats = () => {
       label: 'Белки',
       value: totals.protein,
       labelClass: 'text-blue-500',
+      goal: macroTargets?.protein ?? 0,
     },
     {
       label: 'Жиры',
       value: totals.fat,
       labelClass: 'text-amber-500',
+      goal: macroTargets?.fat ?? 0,
     },
     {
       label: 'Углеводы',
       value: totals.carbs,
       labelClass: 'text-emerald-500',
+      goal: macroTargets?.carbs ?? 0,
     },
   ];
 
@@ -99,7 +102,7 @@ export const TotalCaloriesStats = () => {
                 {totals.calories.toLocaleString('ru-RU')}
               </Text>
               <Text className="text-xs font-bold text-typography-300 tracking-[0.25em] uppercase">
-                /{dailyGoal.toLocaleString('ru-RU')}
+                /{macroTargets?.calories?.toLocaleString('ru-RU')}
               </Text>
             </VStack>
           </DonutChart>
@@ -111,7 +114,7 @@ export const TotalCaloriesStats = () => {
               key={macro.label}
               nutrient={macro.label}
               value={macro.value}
-              goal={100}
+              goal={macro.goal}
             />
           ))}
         </VStack>

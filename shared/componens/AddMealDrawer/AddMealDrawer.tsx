@@ -15,9 +15,14 @@ import {
 import { Textarea, TextareaInput } from '@/shared/componens/ui/textarea';
 import { useEffect, useRef } from 'react';
 import { CloseIcon, Icon } from '../ui/icon';
-import { useKeyboardHeight } from '@/shared/hooks/useKeyboardHeight';
 import { useProcessMeal } from '@/modules/meal/hooks/useProcessMeal';
-import { TextInput, TextInputProps } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  TextInput,
+  TextInputProps,
+} from 'react-native';
+import { Box } from '../ui/box';
 
 export const AddMealDrawer = ({
   showDrawer,
@@ -32,7 +37,6 @@ export const AddMealDrawer = ({
 }) => {
   const textInputRef = useRef<TextInput | null>(null);
   const textValueRef = useRef('');
-  const keyboardHeight = useKeyboardHeight();
   const { mutate: processMeal } = useProcessMeal({
     onSuccess: () => {
       setShowDrawer(false);
@@ -64,43 +68,48 @@ export const AddMealDrawer = ({
       onClose={() => setShowDrawer(false)}
     >
       <DrawerBackdrop />
-      <DrawerContent
-        className="h-[294] rounded-[22px]"
-        style={[{ marginBottom: keyboardHeight }]}
-        transition={{ type: 'timing', duration: 0 }}
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
       >
-        <DrawerHeader className="mb-3">
-          <Text className="text-[16px] pl-1">
-            Расскажите про свой прием пищи
-          </Text>
-          <DrawerCloseButton>
-            <Icon className="w-7 h-7" as={CloseIcon} />
-          </DrawerCloseButton>
-        </DrawerHeader>
-        <DrawerBody keyboardShouldPersistTaps="handled" className="m-0">
-          <Textarea className="w-full p-2 h-[100px] rounded-[18px]">
-            <TextareaInput
-              ref={textInputRef as React.Ref<TextInputProps | null>}
-              onChangeText={(value) => {
-                textValueRef.current = value;
-              }}
-            />
-          </Textarea>
-
-          <Button
-            variant="solid"
-            className="w-full h-[50px] bg-background-900 mt-3 rounded-[18px]"
-            isDisabled={isProcessingMeal}
-            onPress={handleProcessMeal}
+        <Box>
+          <DrawerContent
+            className="h-[230px] rounded-t-[22px]"
+            transition={{ type: 'timing', duration: 0 }}
           >
-            {isProcessingMeal ? (
-              <ButtonSpinner color="white" />
-            ) : (
-              <ButtonText>Добавить</ButtonText>
-            )}
-          </Button>
-        </DrawerBody>
-      </DrawerContent>
+            <DrawerHeader className="mb-3">
+              <Text className="text-[16px] pl-1">
+                Расскажите про свой прием пищи
+              </Text>
+              <DrawerCloseButton>
+                <Icon className="w-7 h-7" as={CloseIcon} />
+              </DrawerCloseButton>
+            </DrawerHeader>
+            <DrawerBody keyboardShouldPersistTaps="handled" className="m-0">
+              <Textarea className="w-full p-2 h-[100px] rounded-[18px]">
+                <TextareaInput
+                  ref={textInputRef as React.Ref<TextInputProps | null>}
+                  onChangeText={(value) => {
+                    textValueRef.current = value;
+                  }}
+                />
+              </Textarea>
+
+              <Button
+                variant="solid"
+                className="w-full h-[50px] bg-background-900 mt-3 rounded-[18px]"
+                isDisabled={isProcessingMeal}
+                onPress={handleProcessMeal}
+              >
+                {isProcessingMeal ? (
+                  <ButtonSpinner color="white" />
+                ) : (
+                  <ButtonText>Добавить</ButtonText>
+                )}
+              </Button>
+            </DrawerBody>
+          </DrawerContent>
+        </Box>
+      </KeyboardAvoidingView>
     </Drawer>
   );
 };

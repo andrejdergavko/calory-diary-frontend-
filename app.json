@@ -24,7 +24,8 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.andreidergavko.calorydiary3"
+      "package": "com.andreidergavko.calorydiary3",
+      "softwareKeyboardLayoutMode": "resize"
     },
     "web": {
       "output": "static",

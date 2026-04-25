@@ -11,6 +11,7 @@ import '@/global.css';
 import { TabBar } from '@/shared/componens/TabBar/TabBar';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from '@/shared/lib/query-client';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
 
 import { Header } from '@/shared/componens/Header/Header';
 import { Box } from '@/shared/componens/ui/box';
@@ -31,23 +32,25 @@ export default function RootLayout() {
 
   return (
     <GluestackUIProvider mode="light" style={{ backgroundColor: '#FFFFFF' }}>
-      <QueryClientProvider client={queryClient}>
-        <GestureHandlerRootView style={{ flex: 1 }}>
-          <StatusBar barStyle="dark-content" />
-          <Box className="mt-[40px]">
-            <Header />
-          </Box>
-          <Stack
-            screenOptions={{
-              contentStyle: { backgroundColor: '#FFFFFF' },
-            }}
-          >
-            <Stack.Screen name="index" options={{ headerShown: false }} />
-            <Stack.Screen name="settings" options={{ headerShown: false }} />
-          </Stack>
-          <TabBar />
-        </GestureHandlerRootView>
-      </QueryClientProvider>
+      <KeyboardProvider>
+        <QueryClientProvider client={queryClient}>
+          <GestureHandlerRootView style={{ flex: 1 }}>
+            <StatusBar barStyle="dark-content" />
+            <Box className="mt-[40px]">
+              <Header />
+            </Box>
+            <Stack
+              screenOptions={{
+                contentStyle: { backgroundColor: '#FFFFFF' },
+              }}
+            >
+              <Stack.Screen name="index" options={{ headerShown: false }} />
+              <Stack.Screen name="settings" options={{ headerShown: false }} />
+            </Stack>
+            <TabBar />
+          </GestureHandlerRootView>
+        </QueryClientProvider>
+      </KeyboardProvider>
     </GluestackUIProvider>
   );
 }

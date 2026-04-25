@@ -1,28 +1,15 @@
 import {
-  Drawer,
-  DrawerBackdrop,
-  DrawerContent,
-  DrawerHeader,
-  DrawerBody,
-  DrawerCloseButton,
-} from '@/shared/componens/ui/drawer';
-import { Text } from '@/shared/componens/ui/text';
-import {
   Button,
   ButtonSpinner,
   ButtonText,
 } from '@/shared/componens/ui/button';
 import { Textarea, TextareaInput } from '@/shared/componens/ui/textarea';
 import { useEffect, useRef } from 'react';
-import { CloseIcon, Icon } from '../ui/icon';
 import { useProcessMeal } from '@/modules/meal/hooks/useProcessMeal';
-import {
-  KeyboardAvoidingView,
-  Platform,
-  TextInput,
-  TextInputProps,
-} from 'react-native';
+import { TextInput, TextInputProps } from 'react-native';
 import { Box } from '../ui/box';
+import { Pressable } from '../ui/pressable';
+import { KeyboardStickyView } from 'react-native-keyboard-controller';
 
 export const AddMealDrawer = ({
   showDrawer,
@@ -62,56 +49,43 @@ export const AddMealDrawer = ({
     setShowDrawer(false);
   };
 
-  return (
-    <Drawer
-      isOpen={showDrawer}
-      anchor="bottom"
-      onClose={() => setShowDrawer(false)}
-    >
-      <DrawerBackdrop />
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
-      >
-        <Box>
-          <DrawerContent
-            className="h-[230px] rounded-t-[22px]"
-            transition={{ type: 'timing', duration: 0 }}
-          >
-            <DrawerHeader className="mb-3">
-              <Text className="text-[16px] pl-1">
-                Расскажите про свой прием пищи
-              </Text>
-              <DrawerCloseButton>
-                <Icon className="w-7 h-7" as={CloseIcon} />
-              </DrawerCloseButton>
-            </DrawerHeader>
-            <DrawerBody keyboardShouldPersistTaps="handled" className="m-0">
-              <Textarea className="w-full p-2 h-[100px] rounded-[18px]">
-                <TextareaInput
-                  ref={textInputRef as React.Ref<TextInputProps | null>}
-                  onChangeText={(value) => {
-                    textValueRef.current = value;
-                  }}
-                  autoFocus={true}
-                />
-              </Textarea>
+  if (!showDrawer) {
+    return null;
+  }
 
-              <Button
-                variant="solid"
-                className="w-full h-[50px] bg-background-900 mt-3 rounded-[18px]"
-                isDisabled={isProcessingMeal}
-                onPress={handleProcessMeal}
-              >
-                {isProcessingMeal ? (
-                  <ButtonSpinner color="white" />
-                ) : (
-                  <ButtonText>Добавить</ButtonText>
-                )}
-              </Button>
-            </DrawerBody>
-          </DrawerContent>
-        </Box>
-      </KeyboardAvoidingView>
-    </Drawer>
+  return (
+    <Box className="absolute inset-0 z-40 flex items-end">
+      <Pressable
+        className="absolute inset-0 bg-black/40"
+        onPress={() => setShowDrawer(false)}
+      />
+      <KeyboardStickyView
+        offset={{ closed: 0, opened: 0 }}
+        className="w-full z-50 absolute bottom-0 bg-background-0 m-[-2px] rounded-t-[18px] p-4"
+      >
+        <Textarea className="w-full p-2 h-[100px] rounded-[18px] bg-white">
+          <TextareaInput
+            ref={textInputRef as React.Ref<TextInputProps | null>}
+            onChangeText={(value) => {
+              textValueRef.current = value;
+            }}
+            autoFocus={true}
+            placeholder="Расскажите про свой прием пищи"
+          />
+        </Textarea>
+        <Button
+          variant="solid"
+          className="w-full h-[50px] bg-background-900 mt-3 rounded-[18px]"
+          isDisabled={isProcessingMeal}
+          onPress={handleProcessMeal}
+        >
+          {isProcessingMeal ? (
+            <ButtonSpinner color="white" />
+          ) : (
+            <ButtonText>Добавить</ButtonText>
+          )}
+        </Button>
+      </KeyboardStickyView>
+    </Box>
   );
 };

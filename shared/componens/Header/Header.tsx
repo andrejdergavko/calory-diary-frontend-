@@ -8,8 +8,14 @@ import {
 import { VStack } from '../ui/vstack';
 import { HStack } from '../ui/hstack';
 import { Heading } from '../ui/heading';
-import { Icon } from '@/shared/componens/ui/icon';
 import { MenuIcon } from 'lucide-react-native';
+import {
+  Menu,
+  MenuItem,
+  MenuItemLabel,
+  MenuSeparator,
+} from '@/shared/componens/ui/menu';
+import { Button, ButtonIcon } from '../ui/button';
 
 export const Header = () => {
   return (
@@ -37,7 +43,26 @@ export const Header = () => {
           </VStack>
         </HStack>
         <Box className="py-3 px-1">
-          <Icon as={MenuIcon} size="xl" className={`text-typography-900`} />
+          <Menu
+            offset={10}
+            placement="bottom right"
+            trigger={({ ...triggerProps }) => {
+              return (
+                <Button {...triggerProps} variant="link">
+                  <ButtonIcon as={MenuIcon} />
+                </Button>
+              );
+            }}
+          >
+            <MenuItem key="Help Center" textValue="Help Center" className="p-2">
+              <MenuItemLabel size="lg">Настройки</MenuItemLabel>
+            </MenuItem>
+
+            <MenuSeparator />
+            <MenuItem key="Logout" textValue="Logout" className="p-2">
+              <MenuItemLabel size="lg">Выйти</MenuItemLabel>
+            </MenuItem>
+          </Menu>
         </Box>
       </Box>
     </Box>

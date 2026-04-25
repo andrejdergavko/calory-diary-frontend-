@@ -16,6 +16,7 @@ import {
   MenuSeparator,
 } from '@/shared/componens/ui/menu';
 import { Button, ButtonIcon } from '../ui/button';
+import { RelativePathString, router } from 'expo-router';
 
 export const Header = () => {
   return (
@@ -54,10 +55,14 @@ export const Header = () => {
               );
             }}
           >
-            <MenuItem key="Help Center" textValue="Help Center" className="p-2">
+            <MenuItem
+              key="Help Center"
+              textValue="Help Center"
+              className="p-2"
+              onPress={() => router.push('/settings' as RelativePathString)}
+            >
               <MenuItemLabel size="lg">Настройки</MenuItemLabel>
             </MenuItem>
-
             <MenuSeparator />
             <MenuItem key="Logout" textValue="Logout" className="p-2">
               <MenuItemLabel size="lg">Выйти</MenuItemLabel>

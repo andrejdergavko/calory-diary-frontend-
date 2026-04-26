@@ -25,7 +25,8 @@
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
       "package": "com.andreidergavko.calorydiary3production",
-      "softwareKeyboardLayoutMode": "resize"
+      "softwareKeyboardLayoutMode": "resize",
+      "usesCleartextTraffic": true
     },
     "web": {
       "output": "static",
@@ -74,6 +75,12 @@
       "eas": {
         "projectId": "5d8fc876-7cab-49bc-b146-265de3b62acc"
       }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/5d8fc876-7cab-49bc-b146-265de3b62acc"
     }
   }
 }

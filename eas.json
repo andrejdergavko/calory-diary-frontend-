@@ -3,17 +3,40 @@
     "version": ">= 2.1.0"
   },
   "build": {
-    "production": {
-      "distribution": "store",
-      "android": {
-        "buildType": "apk"
-      }
-    },
     "development": {
       "distribution": "internal",
       "developmentClient": true,
+      "channel": "development",
       "android": {
         "buildType": "apk"
+      },
+      "env": {
+        "APP_ENV": "development",
+        "EXPO_PUBLIC_API_BASE_URL": "http://153.80.245.164:3000/api"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "developmentClient": true,
+      "channel": "preview",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "APP_ENV": "preview",
+        "EXPO_PUBLIC_API_BASE_URL": "http://153.80.245.164:3000/api"
+      }
+    },
+    "production": {
+      "distribution": "store",
+      "channel": "production",
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "autoIncrement": true,
+      "env": {
+        "APP_ENV": "production",
+        "EXPO_PUBLIC_API_BASE_URL": "http://153.80.245.164:3000/api"
       }
     }
   }

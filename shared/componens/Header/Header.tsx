@@ -1,10 +1,6 @@
 import { Text } from '@/shared/componens/ui/text';
 import { Box } from '@/shared/componens/ui/box';
-import {
-  Avatar,
-  AvatarFallbackText,
-  AvatarImage,
-} from '@/shared/componens/ui/avatar';
+import { Avatar, AvatarFallbackText } from '@/shared/componens/ui/avatar';
 import { VStack } from '../ui/vstack';
 import { HStack } from '../ui/hstack';
 import { Heading } from '../ui/heading';
@@ -55,15 +51,7 @@ export const Header = () => {
               );
             }}
           >
-            <MenuItem
-              key="Help Center"
-              textValue="Help Center"
-              className="p-2"
-              onPress={() => router.push('/settings' as RelativePathString)}
-            >
-              <MenuItemLabel size="lg">Настройки</MenuItemLabel>
-            </MenuItem>
-            <MenuSeparator />
+            {/* <MenuSeparator /> */}
             <MenuItem key="Logout" textValue="Logout" className="p-2">
               <MenuItemLabel size="lg">Выйти</MenuItemLabel>
             </MenuItem>

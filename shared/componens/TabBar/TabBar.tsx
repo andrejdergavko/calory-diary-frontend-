@@ -4,7 +4,13 @@ import { Box } from '@/shared/componens/ui/box';
 import { Pressable } from '@/shared/componens/ui/pressable';
 import { usePathname, RelativePathString, router } from 'expo-router';
 import { Icon } from '@/shared/componens/ui/icon';
-import { NotebookPen, ChartNoAxesColumn, Plus } from 'lucide-react-native';
+import {
+  NotebookPen,
+  ChartNoAxesColumn,
+  Plus,
+  User,
+  Settings,
+} from 'lucide-react-native';
 import { AddMealDrawer } from '../AddMealDrawer/AddMealDrawer';
 import { ButtonSpinner } from '../ui/button';
 import { useWidgetAddMealDeepLink } from '@/shared/hooks/useWidgetAddMealDeepLink';
@@ -60,11 +66,17 @@ export const TabBar = () => {
       icon: ChartNoAxesColumn,
       handlePress: () => router.push('/statistics' as RelativePathString),
     },
+    {
+      id: 'settings',
+      path: '/settings',
+      icon: Settings,
+      handlePress: () => router.push('/settings' as RelativePathString),
+    },
   ];
 
   return (
     <>
-      <Box className="absolute w-[250px] bg-background-0 bottom-[60px] left-[50%] translate-x-[-50%] border border-typography-50 p-2.5 rounded-[22px] z-50 flex flex-row">
+      <Box className="absolute  bg-background-0 bottom-[60px] left-[50%] translate-x-[-50%] border border-typography-50 p-2.5 rounded-[22px] z-50 flex flex-row">
         <Pressable
           className={`w-[100px] p-3 mr-3 flex flex-row items-center justify-center gap-2 bg-background-900 rounded-[18px]`}
           onPress={openAddMealDrawer}

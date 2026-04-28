@@ -9,6 +9,7 @@ export const paths = {
 export const ROUTES = {
   processMeal: () => `${paths.processMeal}`,
   getTodaysFoodEntries: () => `${paths.getTodaysFoodEntries}`,
+  updateFoodEntry: (id: number) => `${paths.foodEntry}/${id}`,
   deleteFoodEntry: (id: number) => `${paths.foodEntry}/${id}`,
   macroTargets: () => `${paths.macroTargets}`,
 };

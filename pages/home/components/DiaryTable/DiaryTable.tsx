@@ -1,17 +1,21 @@
 import { VStack } from '@/shared/componens/ui/vstack';
 import { Text } from 'react-native';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { HeaderRow } from './rows/HeaderRow';
 import { mapEntriesToTableData } from './helpers';
 import { DiaryTableView } from './DiaryTableView';
 import { useTodaysFoodEntries } from '@/modules/food-entry/hooks/useTotaysFoodEntries';
 import { useDeleteFoodEntry } from '@/modules/food-entry/hooks/useDeleteFoodEntry';
-import { FoodTableData } from './types';
+import { FoodData, FoodTableData } from './types';
+import EditFoodEntryModal from '@/modules/food-entry/components/EditFoodEntryModal';
 
 export const DiaryTable = () => {
   const { data: todaysFoodEntries = [], isLoading } = useTodaysFoodEntries();
   const { mutate: deleteFoodEntry, isPending: isDeleting } =
     useDeleteFoodEntry();
+  const [editingFoodEntry, setEditingFoodEntry] = useState<FoodData | null>(
+    null,
+  );
 
   const tableData = useMemo(
     () => mapEntriesToTableData(todaysFoodEntries),
@@ -20,6 +24,10 @@ export const DiaryTable = () => {
 
   const handleDelete = (entry: FoodTableData) => {
     deleteFoodEntry(entry.data.id);
+  };
+
+  const handleEdit = (entry: FoodTableData) => {
+    setEditingFoodEntry(entry.data);
   };
 
   return (
@@ -32,8 +40,15 @@ export const DiaryTable = () => {
         <DiaryTableView
           data={tableData}
           onDelete={handleDelete}
+          onEdit={handleEdit}
           isDeleting={isDeleting}
           // isEditing={isEditing}
+        />
+      )}
+      {editingFoodEntry && (
+        <EditFoodEntryModal
+          onClose={() => setEditingFoodEntry(null)}
+          foodEntry={editingFoodEntry}
         />
       )}
     </VStack>

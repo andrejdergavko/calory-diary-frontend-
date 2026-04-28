@@ -7,7 +7,7 @@ export const StatisticsPage = () => {
   return (
     <View style={styles.container}>
       <Text style={styles.text}>StatisticsPage</Text>
-      <View style={styles.container}>
+      {/* <View style={styles.container}>
         <WidgetPreview
           renderWidget={() => (
             <TotalCaloriesWidget
@@ -22,7 +22,7 @@ export const StatisticsPage = () => {
           width={320}
           height={100}
         />
-      </View>
+      </View> */}
     </View>
   );
 };

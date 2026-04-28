@@ -6,10 +6,11 @@ import {
 import { Textarea, TextareaInput } from '@/shared/componens/ui/textarea';
 import { useEffect, useRef } from 'react';
 import { useProcessMeal } from '@/modules/meal/hooks/useProcessMeal';
-import { TextInput, TextInputProps } from 'react-native';
+import { Keyboard, TextInput, TextInputProps } from 'react-native';
 import { Box } from '../ui/box';
 import { Pressable } from '../ui/pressable';
 import { KeyboardStickyView } from 'react-native-keyboard-controller';
+import { useKeyboard } from '@/shared/hooks/useKeyboardHeight';
 
 export const AddMealDrawer = ({
   showDrawer,
@@ -32,6 +33,7 @@ export const AddMealDrawer = ({
     },
     onSettled: () => setIsProcessingMeal(false),
   });
+  useKeyboard({ onKeyboardHide: () => setShowDrawer(false) });
 
   useEffect(() => {
     if (showDrawer) {

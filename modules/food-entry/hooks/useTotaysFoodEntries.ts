@@ -13,7 +13,7 @@ export interface TodaysFoodEntriesResponse {
   mealId: number;
   name: string;
   protein: number;
-  quantity: number;
+  weight: number;
 }
 
 export const useTodaysFoodEntries = () => {

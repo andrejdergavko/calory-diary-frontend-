@@ -24,9 +24,12 @@ export const useEditFoodEntry = (onSuccess?: () => void) => {
         console.error(error);
       }
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: [TODAYS_FOOD_ENTRIES_QUERY_KEY, GET_MACRO_TARGETS_QUERY_KEY],
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: [TODAYS_FOOD_ENTRIES_QUERY_KEY],
+      });
+      await queryClient.invalidateQueries({
+        queryKey: [GET_MACRO_TARGETS_QUERY_KEY],
       });
       onSuccess?.();
     },

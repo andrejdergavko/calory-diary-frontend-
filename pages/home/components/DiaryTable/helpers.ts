@@ -16,7 +16,7 @@ const buildFoodRow = (entry: TodaysFoodEntriesResponse): FoodTableData => ({
     fat: entry.fat,
     carbs: entry.carbs,
     calories: entry.calories,
-    weight: entry.quantity,
+    weight: entry.weight,
   },
 });
 

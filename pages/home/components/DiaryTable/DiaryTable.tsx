@@ -6,14 +6,15 @@ import { mapEntriesToTableData } from './helpers';
 import { DiaryTableView } from './DiaryTableView';
 import { useTodaysFoodEntries } from '@/modules/food-entry/hooks/useTodaysFoodEntries';
 import { useDeleteFoodEntry } from '@/modules/food-entry/hooks/useDeleteFoodEntry';
-import { FoodData, FoodTableData } from './types';
+import { FoodTableData } from './types';
 import EditFoodEntryModal from '@/modules/food-entry/components/EditFoodEntryModal';
+import { FoodEntry } from '@/modules/food-entry/types';
 
 export const DiaryTable = () => {
   const { data: todaysFoodEntries = [], isLoading } = useTodaysFoodEntries();
   const { mutate: deleteFoodEntry, isPending: isDeleting } =
     useDeleteFoodEntry();
-  const [editingFoodEntry, setEditingFoodEntry] = useState<FoodData | null>(
+  const [editingFoodEntry, setEditingFoodEntry] = useState<FoodEntry | null>(
     null,
   );
 
@@ -27,7 +28,11 @@ export const DiaryTable = () => {
   };
 
   const handleEdit = (entry: FoodTableData) => {
-    setEditingFoodEntry(entry.data);
+    const foodEntry = todaysFoodEntries.find((e) => e.id === entry.data.id);
+    if (!foodEntry) {
+      return;
+    }
+    setEditingFoodEntry(foodEntry);
   };
 
   return (

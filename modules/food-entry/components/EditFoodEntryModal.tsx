@@ -30,6 +30,8 @@ import { useEditFoodEntry } from '../hooks/useEditFoodEntry';
 import { cn } from '@gluestack-ui/utils/nativewind-utils';
 import { Box } from '@/shared/componens/ui/box';
 import { useKeyboard } from '@/shared/hooks/useKeyboardHeight';
+import { TodaysFoodEntriesResponse } from '../hooks/useTodaysFoodEntries';
+import { FoodEntry } from '../types';
 
 const parseNumericValue = (value: string, fallback: number) => {
   if (!value.trim()) {
@@ -41,19 +43,17 @@ const parseNumericValue = (value: string, fallback: number) => {
 
 interface FormValues {
   name: string;
-  calories: string;
   protein: string;
   fat: string;
   carbs: string;
   weight: string;
 }
 
-const mapFoodEntryToFormValues = (entry: FoodData): FormValues => ({
+const mapFoodEntryToFormValues = (entry: FoodEntry): FormValues => ({
   name: entry.name ?? '',
-  calories: entry.calories?.toString() ?? '',
-  protein: entry.protein?.toString() ?? '',
-  fat: entry.fat?.toString() ?? '',
-  carbs: entry.carbs?.toString() ?? '',
+  protein: entry.proteinPer100g?.toString() ?? '',
+  fat: entry.fatPer100g?.toString() ?? '',
+  carbs: entry.carbsPer100g?.toString() ?? '',
   weight: entry.weight?.toString() ?? '',
 });
 
@@ -81,7 +81,7 @@ const FormControl = ({
 
 interface EditFoodEntryModalProps {
   onClose: () => void;
-  foodEntry: FoodData;
+  foodEntry: FoodEntry;
 }
 
 const EditFoodEntryModal = ({
@@ -97,12 +97,14 @@ const EditFoodEntryModal = ({
 
   const onSubmit = (values: FormValues) => {
     editFoodEntry({
-      ...foodEntry,
+      id: foodEntry.id,
       name: values.name.trim(),
-      calories: parseNumericValue(values.calories, foodEntry.calories),
-      protein: parseNumericValue(values.protein, foodEntry.protein),
-      fat: parseNumericValue(values.fat, foodEntry.fat),
-      carbs: parseNumericValue(values.carbs, foodEntry.carbs),
+      proteinPer100g: parseNumericValue(
+        values.protein,
+        foodEntry.proteinPer100g,
+      ),
+      fatPer100g: parseNumericValue(values.fat, foodEntry.fatPer100g),
+      carbsPer100g: parseNumericValue(values.carbs, foodEntry.carbsPer100g),
       weight: parseNumericValue(values.weight, foodEntry.weight),
     });
   };
@@ -150,7 +152,7 @@ const EditFoodEntryModal = ({
                 />
               </FormControl>
 
-              <FormControl label="Вес (г)">
+              <FormControl label="Вес порции (г)">
                 <Controller
                   control={control}
                   name="weight"
@@ -171,28 +173,7 @@ const EditFoodEntryModal = ({
                 />
               </FormControl>
 
-              <FormControl label="Калории (ккал)">
-                <Controller
-                  control={control}
-                  name="calories"
-                  render={({ field: { onChange, value } }) => (
-                    <Input
-                      className="flex-1"
-                      variant="outline"
-                      size="md"
-                      isDisabled={isEditing}
-                    >
-                      <InputField
-                        value={value}
-                        keyboardType="numeric"
-                        onChangeText={(text) => onChange(text)}
-                      />
-                    </Input>
-                  )}
-                />
-              </FormControl>
-
-              <FormControl label="Белки (г)">
+              <FormControl label="Белки на 100г (г)">
                 <Controller
                   control={control}
                   name="protein"
@@ -213,7 +194,7 @@ const EditFoodEntryModal = ({
                 />
               </FormControl>
 
-              <FormControl label="Жиры (г)">
+              <FormControl label="Жиры на 100г (г)">
                 <Controller
                   control={control}
                   name="fat"
@@ -234,7 +215,7 @@ const EditFoodEntryModal = ({
                 />
               </FormControl>
 
-              <FormControl label="Углеводы (г)">
+              <FormControl label="Углеводы на 100г (г)">
                 <Controller
                   control={control}
                   name="carbs"

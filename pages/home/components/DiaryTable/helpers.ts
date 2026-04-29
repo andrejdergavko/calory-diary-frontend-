@@ -1,4 +1,4 @@
-import { TodaysFoodEntriesResponse } from '@/modules/food-entry/hooks/useTotaysFoodEntries';
+import { TodaysFoodEntriesResponse } from '@/modules/food-entry/hooks/useTodaysFoodEntries';
 import {
   PART_OF_DAY_LABELS,
   PARTS_OF_DAY_ORDER,

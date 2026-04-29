@@ -7,7 +7,7 @@ import { TotalCaloriesWidget } from './TotalCaloriesWidget';
 import { TOTAL_CALORIES_WIDGET_NAME } from '../constants';
 import apiClient from '@/shared/lib/axiosClient';
 import { ROUTES } from '@/shared/api/routes';
-import type { TodaysFoodEntriesResponse } from '@/modules/food-entry/hooks/useTotaysFoodEntries';
+import type { TodaysFoodEntriesResponse } from '@/modules/food-entry/hooks/useTodaysFoodEntries';
 import { Totals } from './types';
 import { Platform } from 'react-native';
 import { MacroTargets } from '@/modules/macro-targets/types';

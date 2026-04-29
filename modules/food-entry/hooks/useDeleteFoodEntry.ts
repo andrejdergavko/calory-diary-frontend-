@@ -1,7 +1,7 @@
 import { ROUTES } from '@/shared/api/routes';
 import apiClient from '@/shared/lib/axiosClient';
 import { useMutation } from '@tanstack/react-query';
-import { TODAYS_FOOD_ENTRIES_QUERY_KEY } from './useTotaysFoodEntries';
+import { TODAYS_FOOD_ENTRIES_QUERY_KEY } from './useTodaysFoodEntries';
 import { queryClient } from '@/shared/lib/query-client';
 import { requestTotalCaloriesWidgetRefresh } from '@/modules/widget/total-calories-widget/helpers';
 

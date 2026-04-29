@@ -1,5 +1,5 @@
 import { queryClient } from '@/shared/lib/query-client';
-import { TODAYS_FOOD_ENTRIES_QUERY_KEY } from '@/modules/food-entry/hooks/useTotaysFoodEntries';
+import { TODAYS_FOOD_ENTRIES_QUERY_KEY } from '@/modules/food-entry/hooks/useTodaysFoodEntries';
 import { ROUTES } from '@/shared/api/routes';
 import apiClient from '@/shared/lib/axiosClient';
 import { useMutation } from '@tanstack/react-query';

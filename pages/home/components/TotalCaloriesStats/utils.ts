@@ -1,4 +1,4 @@
-import { TodaysFoodEntriesResponse } from '@/modules/food-entry/hooks/useTotaysFoodEntries';
+import { TodaysFoodEntriesResponse } from '@/modules/food-entry/hooks/useTodaysFoodEntries';
 
 export const calculateTotals = (entries: TodaysFoodEntriesResponse[]) =>
   entries.reduce(

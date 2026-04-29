@@ -6,7 +6,7 @@ import { Box } from '@/shared/componens/ui/box';
 import { Text } from '@/shared/componens/ui/text';
 import { DonutChart } from '@/shared/componens/DonutChart/DonutChart';
 import { calculateTotals } from './utils';
-import { useTodaysFoodEntries } from '@/modules/food-entry/hooks/useTotaysFoodEntries';
+import { useTodaysFoodEntries } from '@/modules/food-entry/hooks/useTodaysFoodEntries';
 import { HStack } from '@/shared/componens/ui/hstack';
 import { VStack } from '@/shared/componens/ui/vstack';
 import { useMacroTargets } from '@/modules/macro-targets/hooks/useMacroTargets';

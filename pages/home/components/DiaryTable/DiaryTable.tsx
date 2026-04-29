@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { HeaderRow } from './rows/HeaderRow';
 import { mapEntriesToTableData } from './helpers';
 import { DiaryTableView } from './DiaryTableView';
-import { useTodaysFoodEntries } from '@/modules/food-entry/hooks/useTotaysFoodEntries';
+import { useTodaysFoodEntries } from '@/modules/food-entry/hooks/useTodaysFoodEntries';
 import { useDeleteFoodEntry } from '@/modules/food-entry/hooks/useDeleteFoodEntry';
 import { FoodData, FoodTableData } from './types';
 import EditFoodEntryModal from '@/modules/food-entry/components/EditFoodEntryModal';

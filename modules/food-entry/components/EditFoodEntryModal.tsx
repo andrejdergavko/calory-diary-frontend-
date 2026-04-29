@@ -150,6 +150,27 @@ const EditFoodEntryModal = ({
                 />
               </FormControl>
 
+              <FormControl label="Вес (г)">
+                <Controller
+                  control={control}
+                  name="weight"
+                  render={({ field: { onChange, value } }) => (
+                    <Input
+                      className="flex-1"
+                      variant="outline"
+                      size="md"
+                      isDisabled={isEditing}
+                    >
+                      <InputField
+                        value={value}
+                        keyboardType="numeric"
+                        onChangeText={(text) => onChange(text)}
+                      />
+                    </Input>
+                  )}
+                />
+              </FormControl>
+
               <FormControl label="Калории (ккал)">
                 <Controller
                   control={control}
@@ -217,27 +238,6 @@ const EditFoodEntryModal = ({
                 <Controller
                   control={control}
                   name="carbs"
-                  render={({ field: { onChange, value } }) => (
-                    <Input
-                      className="flex-1"
-                      variant="outline"
-                      size="md"
-                      isDisabled={isEditing}
-                    >
-                      <InputField
-                        value={value}
-                        keyboardType="numeric"
-                        onChangeText={(text) => onChange(text)}
-                      />
-                    </Input>
-                  )}
-                />
-              </FormControl>
-
-              <FormControl label="Вес (г)">
-                <Controller
-                  control={control}
-                  name="weight"
                   render={({ field: { onChange, value } }) => (
                     <Input
                       className="flex-1"

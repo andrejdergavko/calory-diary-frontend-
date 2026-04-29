@@ -6,19 +6,30 @@ import {
 import { PartOfDay } from '@/shared/types/diart.types';
 import { FoodTableData, TableData, TableDataType } from './types';
 import { getPartOfDay } from '../../utils';
+import {
+  calculateFoodCalories,
+  calculateFoodNutrient,
+} from '@/shared/utils/food';
 
-const buildFoodRow = (entry: TodaysFoodEntriesResponse): FoodTableData => ({
-  type: TableDataType.Food,
-  data: {
-    id: entry.id,
-    name: entry.name,
-    protein: entry.protein,
-    fat: entry.fat,
-    carbs: entry.carbs,
-    calories: entry.calories,
-    weight: entry.weight,
-  },
-});
+const buildFoodRow = (entry: TodaysFoodEntriesResponse): FoodTableData => {
+  return {
+    type: TableDataType.Food,
+    data: {
+      id: entry.id,
+      name: entry.name,
+      protein: calculateFoodNutrient(entry.proteinPer100g, entry.weight),
+      fat: calculateFoodNutrient(entry.fatPer100g, entry.weight),
+      carbs: calculateFoodNutrient(entry.carbsPer100g, entry.weight),
+      calories: calculateFoodCalories(
+        entry.proteinPer100g,
+        entry.fatPer100g,
+        entry.carbsPer100g,
+        entry.weight,
+      ),
+      weight: entry.weight,
+    },
+  };
+};
 
 export const mapEntriesToTableData = (
   entries: TodaysFoodEntriesResponse[] = [],

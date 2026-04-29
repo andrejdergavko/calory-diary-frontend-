@@ -11,6 +11,10 @@ import type { TodaysFoodEntriesResponse } from '@/modules/food-entry/hooks/useTo
 import { Totals } from './types';
 import { Platform } from 'react-native';
 import { MacroTargets } from '@/modules/macro-targets/types';
+import {
+  calculateFoodCalories,
+  calculateFoodNutrient,
+} from '@/shared/utils/food';
 
 export const renderTotalCaloriesWidget = async (
   props: WidgetTaskHandlerProps,
@@ -67,10 +71,19 @@ export const totalsFromEntries = (
 ): Totals =>
   entries.reduce(
     (acc, entry) => ({
-      calories: acc.calories + entry.calories,
-      protein: acc.protein + entry.protein,
-      fat: acc.fat + entry.fat,
-      carbs: acc.carbs + entry.carbs,
+      calories:
+        acc.calories +
+        calculateFoodCalories(
+          entry.proteinPer100g,
+          entry.fatPer100g,
+          entry.carbsPer100g,
+          entry.weight,
+        ),
+      protein:
+        acc.protein + calculateFoodNutrient(entry.proteinPer100g, entry.weight),
+      fat: acc.fat + calculateFoodNutrient(entry.fatPer100g, entry.weight),
+      carbs:
+        acc.carbs + calculateFoodNutrient(entry.carbsPer100g, entry.weight),
     }),
     { ...initialTotals },
   );

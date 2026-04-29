@@ -5,15 +5,14 @@ import { useQuery } from '@tanstack/react-query';
 export const TODAYS_FOOD_ENTRIES_QUERY_KEY = 'TODAYS_FOOD_ENTRIES';
 
 export interface TodaysFoodEntriesResponse {
-  calories: number;
-  carbs: number;
-  createdAt: string;
-  fat: number;
   id: number;
   mealId: number;
   name: string;
-  protein: number;
   weight: number;
+  proteinPer100g: number;
+  fatPer100g: number;
+  carbsPer100g: number;
+  createdAt: string;
 }
 
 export const useTodaysFoodEntries = () => {
